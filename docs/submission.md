@@ -1,6 +1,6 @@
 # Circlepot: submission text
 
-Copy each block into the matching field of the submission form. Fill in the `TODO` links before submitting.
+Copy each block into the matching field of the submission form.
 
 ---
 
@@ -55,7 +55,7 @@ Most on-chain savings tools are individual vaults. Circlepot models the social s
 
 - GitHub: https://github.com/GizemG6/circlepot
 - Contract on testnet: https://stellar.expert/explorer/testnet/contract/CBOFW4MGAXBFQYG4OLLQHEY2GHDM5XEQA66SCAI5TICIUX7DP6N6CQEV
-- Demo video: TODO
+- Demo video: https://youtu.be/ss3yobSdnIs
 - Live app: TODO (optional)
 
 ## Track or category
