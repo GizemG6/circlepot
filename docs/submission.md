@@ -56,7 +56,7 @@ Most on-chain savings tools are individual vaults. Circlepot models the social s
 - GitHub: https://github.com/GizemG6/circlepot
 - Contract on testnet: https://stellar.expert/explorer/testnet/contract/CBOFW4MGAXBFQYG4OLLQHEY2GHDM5XEQA66SCAI5TICIUX7DP6N6CQEV
 - Demo video: https://youtu.be/ss3yobSdnIs
-- Live app: TODO (optional)
+- Live app: https://gizemg6.github.io/circlepot/
 
 ## Track or category
 

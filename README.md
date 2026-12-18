@@ -8,6 +8,8 @@ They work because people trust each other. They break down when someone pays lat
 
 > Built for **Stellar Hacks: Full Orbit** (December 2026).
 
+**Try it live:** https://gizemg6.github.io/circlepot/ (Varial wallet on Testnet)
+
 **Demo video (3.5 min):** https://youtu.be/ss3yobSdnIs
 
 **Live on testnet:** contract [`CBOFW4MGAXBFQYG4OLLQHEY2GHDM5XEQA66SCAI5TICIUX7DP6N6CQEV`](https://stellar.expert/explorer/testnet/contract/CBOFW4MGAXBFQYG4OLLQHEY2GHDM5XEQA66SCAI5TICIUX7DP6N6CQEV). Circle `#0` is a full two-member cycle run on-chain (create, join, pay, two payouts, collateral refund).
