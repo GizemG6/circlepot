@@ -3,8 +3,9 @@ import {
   isConnected,
   requestAccess,
   getAddress,
+  getNetworkDetails,
   signTransaction,
-} from "@stellar/freighter-api";
+} from "@stellar/varial-sdk";
 import { StrKey } from "@stellar/stellar-sdk";
 import {
   Client,
@@ -146,14 +147,22 @@ async function busy<T>(btn: HTMLButtonElement | null, fn: () => Promise<T>) {
 async function connect() {
   const c = await isConnected();
   if (!c.isConnected) {
-    toast("Install the Freighter wallet extension to continue.", "err");
+    toast("Install the Varial wallet extension (formerly Freighter) to continue.", "err");
     return;
   }
   const res = await requestAccess();
   if (res.error) throw new Error(String(res.error.message ?? res.error));
   account = res.address;
+  await checkNetwork();
   renderWallet();
   await loadMyCircles();
+}
+
+async function checkNetwork() {
+  const net = await getNetworkDetails();
+  if (!net.error && net.networkPassphrase && net.networkPassphrase !== NETWORK_PASSPHRASE) {
+    toast("Your wallet is on another network. Switch Varial to Testnet.", "err");
+  }
 }
 
 async function restoreWallet() {

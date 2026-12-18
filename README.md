@@ -36,7 +36,7 @@ contracts/circlepot/    Soroban smart contract (Rust, soroban-sdk 30)
                          contribute, close_round, get_group, round_info
   src/test.rs            8 unit tests: full cycle, missed payment,
                          early close, refunds, validation
-frontend/                Web app (Vite + TypeScript, Freighter wallet)
+frontend/                Web app (Vite + TypeScript, Varial wallet)
   packages/circlepot/   TypeScript client generated from the contract
   src/main.ts            UI: create, join, pay, close, share link
 ```
@@ -69,7 +69,7 @@ npm install
 npm run dev
 ```
 
-Install the Freighter wallet, switch it to **Testnet**, and fund your account with Friendbot. For a quick demo, set the round length to `0` days and `2` minutes.
+Install the Varial wallet (formerly Freighter), switch it to **Testnet**, and fund your account with Friendbot. For a quick demo, set the round length to `0` days and `2` minutes.
 
 If you change the contract, regenerate the TypeScript client with `npm run bindings`.
 
