@@ -5,6 +5,7 @@ import {
   getAddress,
   getNetworkDetails,
   signTransaction,
+  WatchWalletChanges,
 } from "@stellar/varial-sdk";
 import { StrKey } from "@stellar/stellar-sdk";
 import {
@@ -155,7 +156,32 @@ async function connect() {
   account = res.address;
   await checkNetwork();
   renderWallet();
+  watchWallet();
   await loadMyCircles();
+}
+
+/** Follow account switches in the wallet so we never sign as the wrong member. */
+let watcher: WatchWalletChanges | null = null;
+function watchWallet() {
+  if (watcher) return;
+  watcher = new WatchWalletChanges(1000);
+  watcher.watch(({ address, error }) => {
+    if (error || !address || address === account) return;
+    account = address;
+    renderWallet();
+    renderCircle();
+    loadMyCircles().catch(() => {});
+    toast(`Switched to ${short(address)}.`);
+  });
+}
+
+/** Re-read the wallet's active account right before signing. */
+async function syncAccount() {
+  const res = await getAddress();
+  if (res.address && res.address !== account) {
+    account = res.address;
+    renderWallet();
+  }
 }
 
 async function checkNetwork() {
@@ -172,6 +198,7 @@ async function restoreWallet() {
     if (res.address) {
       account = res.address;
       renderWallet();
+      watchWallet();
       await loadMyCircles();
     }
   } catch {
@@ -366,9 +393,13 @@ async function act(btn: HTMLButtonElement, what: string, link: string) {
     return;
   }
   if (!current || !account) return;
-  const id = current.id;
-  const member = account;
   await busy(btn, async () => {
+    await syncAccount();
+    const id = current!.id;
+    const member = account!;
+    if (!current!.group.members.includes(member) && what !== "close") {
+      throw new Error("The account selected in your wallet is not a member of this circle.");
+    }
     const c = client();
     let tx;
     if (what === "join") tx = await c.join({ id, member });
@@ -405,6 +436,7 @@ async function createCircle(e: SubmitEvent) {
   const btn = form.querySelector("button[type=submit]") as HTMLButtonElement;
   const data = new FormData(form);
   await busy(btn, async () => {
+    await syncAccount();
     const name = String(data.get("name")).trim() || "My circle";
     const token = String(data.get("token")).trim();
     if (!StrKey.isValidContract(token)) throw new Error("The token must be a contract address (C…).");
