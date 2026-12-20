@@ -477,7 +477,7 @@ async function createCircle(e: SubmitEvent) {
 $("#app").innerHTML = `
   <header>
     <div class="brand">
-      <div class="coin">C</div>
+      <img class="logo" src="${import.meta.env.BASE_URL}favicon.svg" alt="" width="44" height="44" />
       <div>
         <h1>Circlepot</h1>
         <p>Rotating savings circles on Stellar</p>
